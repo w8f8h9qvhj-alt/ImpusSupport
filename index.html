@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impus Public Cave</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: rgb(61, 61, 61);
+        }
+        h1 {
+            color: white;
+        }
+        textarea {
+            border-radius: 15px;
+            background-color: gray;
+            color: white;
+            border: 2px solid darkgray;
+        }
+        button {
+            border-radius: 15px;
+            background-color: darkgray;
+            color: white;
+            border: 2px solid darkgray;
+            padding: 10px 20px;
+            cursor: pointer;
+            z-index: 10;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <h1>Impus Public Cave Support</h1>
+    <form action="https://formspree.io/f/xjggrvky" method="POST">
+        <textarea id="myInput" name="message" placeholder="Type here" rows="10" cols="50" style="position: absolute; cursor: move; resize: both; top: 200px;"></textarea>
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        const textarea = document.getElementById('myInput');
+        let isDragging = false;
+        let offsetX, offsetY;
+
+        textarea.addEventListener('mousedown', (e) => {
+            if (e.target === textarea) {
+                isDragging = true;
+                offsetX = e.clientX - textarea.offsetLeft;
+                offsetY = e.clientY - textarea.offsetTop;
+            }
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                textarea.style.left = (e.clientX - offsetX) + 'px';
+                textarea.style.top = (e.clientY - offsetY) + 'px';
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isDragging) {
+                isDragging = false;
+            }
+        });
+    </script>
+</body>
+</html>
